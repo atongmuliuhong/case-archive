@@ -1,0 +1,165 @@
+# archive-structure.yaml — 民商事诉讼案件归档目录结构
+# 9层标准归档目录架构（01起编）
+
+meta:
+  id: "archive"
+  name: "案件档案归档"
+  description: "民商事诉讼案件标准化归档结构"
+  case_id_format: "{年}{月}{序号} {原告简称} 与 {被告简称} {案由}"
+  example_case_id: "260221 张家宁 与 pokebone 模型 著作权"
+
+directories:
+  - id: "01"
+    icon: "🤝"
+    name: "委托手续"
+    description: "委托书、委托合同、风险告知书、授权委托书、身份证明、营业执照、所函"
+    core_files:
+      - "委托合同"
+      - "授权委托书"
+      - "风险告知书"
+
+  - id: "02"
+    icon: "📊"
+    name: "类案报告"
+    description: "类案检索报告、法律研究报告、判例报告"
+    core_files:
+      - "类案检索报告"
+
+  - id: "03"
+    icon: "📎"
+    name: "证据档案"
+    description: "证据编组、证据目录、赔偿清单、质证意见、阅卷笔录、会见笔录、接待笔录、当事人情况说明、鉴定报告、公证书"
+    core_files:
+      - "证据目录"
+      - "赔偿清单"
+
+  - id: "04"
+    icon: "📝"
+    name: "法律文书"
+    description: "律师起草的所有法律文书：起诉状、答辩状、代理词、上诉状、申请书、异议书、代理意见、补充意见"
+    core_files:
+      - "起诉状"
+      - "答辩状"
+      - "代理词"
+
+  - id: "05"
+    icon: "🏛️"
+    name: "法院文书"
+    description: "法院送达的文书：传票、判决书、裁定书、调解书、应诉通知书、举证通知书、受理通知书"
+    core_files:
+      - "判决书"
+      - "传票"
+
+  - id: "06"
+    icon: "⚖️"
+    name: "庭审材料"
+    description: "庭审提纲、庭审笔录、开庭笔录"
+    core_files:
+      - "庭审提纲"
+      - "庭审笔录"
+
+  - id: "07"
+    icon: "🔨"
+    name: "执行材料"
+    description: "强制执行申请书、执行裁定书、财产线索、限制消费令、拘留决定书、终结执行申请、执行授权委托书、执行异议书"
+    core_files:
+      - "强制执行申请书"
+      - "执行裁定书"
+      - "财产线索"
+
+  - id: "08"
+    icon: "📋"
+    name: "案件总结"
+    description: "案件总结、结案报告、复盘报告"
+    core_files:
+      - "案件总结"
+
+  - id: "09"
+    icon: "📒"
+    name: "工作记录"
+    description: "案件日志、案件分析、接待笔录、会见笔录、工作笔记、工作记录"
+    core_files:
+      - "案件日志"
+      - "案件分析"
+
+# 分类规则：按顺序匹配，命中第一条即停止
+# 注意：执行类关键词必须排在 01委托手续、04法律文书、05法院文书 之前
+classification:
+  - match: ["强制执行", "执行裁定", "限制消费", "拘留决定", "财产线索", "终结申请", "执行授权", "执行异议", "执行通知书", "执行和解", "执行中止", "执行终结"]
+    target: "07"
+
+  - match: ["委托书", "委托合同", "委托协议", "风险告知", "授权书", "授权委托", "身份证", "营业执照", "所函", "利益冲突"]
+    target: "01"
+
+  - match: ["类案", "检索报告", "法律研究", "判例报告", "类案检索"]
+    target: "02"
+
+  - match: ["证据", "赔偿清单", "质证意见", "阅卷笔录", "会见笔录", "接待笔录", "当事人情况说明", "鉴定", "公证书", "证据目录", "证据清单"]
+    target: "03"
+
+  - match: ["起诉状", "答辩状", "代理词", "上诉状", "申请书", "异议书", "代理意见", "补充意见", "反诉状", "撤诉申请"]
+    target: "04"
+
+  - match: ["传票", "判决书", "裁定书", "调解书", "应诉通知书", "举证通知书", "受理通知书", "送达回证"]
+    target: "05"
+
+  - match: ["庭审提纲", "庭审笔录", "开庭笔录", "开庭通知"]
+    target: "06"
+
+  - match: ["案件总结", "结案报告", "复盘报告", "结案总结"]
+    target: "08"
+
+  - match: ["案件日志", "案件分析", "工作笔记", "工作记录", "工作日志"]
+    target: "09"
+
+# 完整性核对项
+completeness_check:
+  required:
+    - item: "委托书/委托合同"
+      check_dir: "01"
+      description: "委托关系成立的基石文件"
+    - item: "授权委托书"
+      check_dir: "01"
+      description: "诉讼代理权限依据"
+    - item: "起诉状/答辩状"
+      check_dir: "04"
+      description: "核心诉讼文书"
+  recommended:
+    - item: "证据目录"
+      check_dir: "03"
+      description: "证据梳理成果"
+    - item: "代理词"
+      check_dir: "04"
+      description: "庭审核心文书"
+    - item: "案件总结"
+      check_dir: "08"
+      description: "归档收尾文件"
+  closure_required:
+    - item: "判决书/裁定书"
+      check_dir: "05"
+      description: "案件结果文件"
+
+# 法院文书及执行文书PDF日期前缀规则
+date_prefix:
+  enabled: true
+  target_dirs: ["05", "07"]
+  format: "YYMMDD"
+  source: "pdf_text"
+  ocr_fallback: true
+  skip_if_exists: true
+  date_keywords: ["发文日期", "决定日期", "本决定书", "签发", "判决日期", "裁定日期", "执行日期", "作出日期"]
+  exclude_keywords: ["申请日期", "受理日期", "缴费日期"]
+
+output:
+  format: "html"  # 默认输出HTML格式（跨平台兼容，PDF/图片可在浏览器内显示）
+  filename: "案卷目录清单.html"
+  template: "templates/archive-manifest.html"
+  link_enabled: true
+  link_base: "."
+  minify: true
+  # 可选：HTA格式（仅Windows，支持所有文件类型但新窗口打开）
+  hta_alternative:
+    format: "hta"
+    filename: "案卷目录清单.hta"
+    template: "templates/archive-manifest.hta"
+    description: "Windows桌面应用格式，点击文件用系统程序打开（独立窗口）"

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>[案件名称] 案卷目录清单</title>
+<hta:application 
+    applicationname="案卷目录清单"
+    border="thin"
+    borderstyle="normal"
+    caption="yes"
+    icon="shell32.dll,15"
+    maximizebutton="yes"
+    minimizebutton="yes"
+    showintaskbar="yes"
+    singleinstance="yes"
+    sysmenu="yes"
+    version="1.5.0"
+    windowstate="maximize"
+/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:SimSun,serif;max-width:920px;margin:0 auto;padding:24px;font-size:14px;color:#333;line-height:1.6;background:#fff}
+h1{text-align:center;font-family:SimHei,sans-serif;font-size:20px;margin-bottom:4px}
+.subtitle{text-align:center;color:#888;font-size:12px;margin-bottom:20px}
+h2{font-family:SimHei,sans-serif;font-size:15px;border-bottom:2px solid #4472C4;padding-bottom:4px;margin-top:28px}
+table{width:100%;border-collapse:collapse;margin:6px 0}
+th,td{border:1px solid #aaa;padding:4px 8px;text-align:left;font-size:13px}
+th{background:#4472C4;color:#fff}
+tr:nth-child(even){background:#f2f2f2}
+a{color:#0563C1;text-decoration:none;cursor:pointer}
+a:hover{text-decoration:underline;color:#004080}
+.note{color:#999;font-style:italic;padding:6px 0}
+.missing{color:#c00}
+.ok{color:#2e7d32}
+.info td:first-child{width:120px;color:#555;background:#eef}
+.footer{text-align:center;margin-top:36px;padding-top:10px;border-top:1px solid #ccc;color:#999;font-size:11px}
+.sub{margin:6px 0 2px 16px;font-size:13px;color:#555}
+.sub table{margin:4px 0}
+</style>
+<script language="VBScript">
+' 获取当前HTA文件所在目录路径
+Function GetBasePath()
+    Dim path
+    path = document.location.pathname
+    ' HTA路径格式: /D:/path/to/file.hta，需要去掉开头斜杠并提取目录
+    If Left(path, 1) = "/" Then
+        path = Mid(path, 2)
+    End If
+    ' 提取目录部分（去掉文件名）
+    Dim fso
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    GetBasePath = fso.GetParentFolderName(path)
+    Set fso = Nothing
+End Function
+
+' 打开文件：使用系统默认程序
+Sub OpenFile(filePath)
+    Dim basePath, fullPath, shell
+    basePath = GetBasePath()
+    fullPath = basePath & "\" & filePath
+    
+    Set shell = CreateObject("Shell.Application")
+    shell.ShellExecute fullPath, "", "", "open", 1
+    Set shell = Nothing
+End Sub
+
+' 打开目录：使用资源管理器打开文件夹
+Sub OpenFolder(folderPath)
+    Dim basePath, fullPath, shell
+    basePath = GetBasePath()
+    fullPath = basePath & "\" & folderPath
+    
+    Set shell = CreateObject("Shell.Application")
+    shell.ShellExecute fullPath, "", "", "explore", 1
+    Set shell = Nothing
+End Sub
+</script>
+</head>
+<body>
+
+<h1>[案件名称] 案卷目录清单</h1>
+<p class="subtitle">由案件档案归档技能自动生成 · [YYYY-MM-DD] · 双击运行此文件，点击文件名直接打开对应文件</p>
+
+<h2>案件基本信息</h2>
+<table class="info">
+<tr><td>案件名称</td><td>[案件完整名称]</td></tr>
+<tr><td>法院案号</td><td>[YYYY]X法X民初X号</td></tr>
+<tr><td>案由</td><td>[案由]</td></tr>
+<tr><td>管辖法院</td><td>[法院名称]</td></tr>
+<tr><td>承办律师</td><td>[律师姓名]</td></tr>
+<tr><td>归档日期</td><td>[YYYY-MM-DD]</td></tr>
+<tr><td>案卷状态</td><td>[已结案/审理中/执行中]</td></tr>
+</table>
+
+<h2>01 委托手续</h2>
+<table>
+<tr><th>序号</th><th>文件名</th><th>格式</th><th>备注</th></tr>
+<tr><td>1</td><td><a onclick="OpenFile('01委托手续/[文件名]')">[显示文件名]</a></td><td>[格式]</td><td>[备注]</td></tr>
+</table>
+
+<h2>02 类案报告</h2>
+<p class="note">本案无类案报告材料。</p>
+
+<h2>03 证据档案</h2>
+<table>
+<tr><th>序号</th><th>文件名</th><th>格式</th><th>备注</th></tr>
+<tr><td>1</td><td><a onclick="OpenFile('03证据档案/[文件名]')">[显示文件名]</a></td><td>[格式]</td><td>[备注]</td></tr>
+</table>
+
+<h2>04 法律文书</h2>
+<table>
+<tr><th>序号</th><th>文件名</th><th>格式</th><th>备注</th></tr>
+<tr><td>1</td><td><a onclick="OpenFile('04法律文书/[文件名]')">[显示文件名]</a></td><td>[格式]</td><td>[备注]</td></tr>
+</table>
+
+<h2>05 法院文书</h2>
+<table>
+<tr><th>序号</th><th>文件名</th><th>格式</th><th>备注</th></tr>
+<tr><td>1</td><td><a onclick="OpenFile('05法院文书/[文件名]')">[显示文件名]</a></td><td>[格式]</td><td>[备注]</td></tr>
+</table>
+
+<h2>06 庭审材料</h2>
+<table>
+<tr><th>序号</th><th>文件名</th><th>格式</th><th>备注</th></tr>
+<tr><td>1</td><td><a onclick="OpenFile('06庭审材料/[文件名]')">[显示文件名]</a></td><td>[格式]</td><td>[备注]</td></tr>
+</table>
+
+<h2>07 执行材料</h2>
+<table>
+<tr><th>序号</th><th>文件名</th><th>格式</th><th>备注</th></tr>
+<tr><td>1</td><td><a onclick="OpenFile('07执行材料/[文件名]')">[显示文件名]</a></td><td>[格式]</td><td>[备注]</td></tr>
+</table>
+
+<h2>08 案件总结</h2>
+<p class="note">本案无案件总结材料。</p>
+
+<h2>09 工作记录</h2>
+<table>
+<tr><th>序号</th><th>文件名</th><th>格式</th><th>备注</th></tr>
+<tr><td>1</td><td><a onclick="OpenFile('09工作记录/[文件名]')">[显示文件名]</a></td><td>[格式]</td><td>[备注]</td></tr>
+</table>
+
+<h2>完整性核对</h2>
+<table>
+<tr><th>检查项</th><th>必要性</th><th>状态</th><th>说明</th></tr>
+<tr><td>委托书/委托合同</td><td>必要</td><td class="ok">[✅ 已归档]</td><td>[说明]</td></tr>
+<tr><td>授权委托书</td><td>必要</td><td class="missing">[⚠️ 缺失]</td><td>[说明]</td></tr>
+<tr><td>起诉状/答辩状</td><td>必要</td><td class="ok">[✅ 已归档]</td><td>[说明]</td></tr>
+<tr><td>证据目录</td><td>建议</td><td class="ok">[✅ 已归档]</td><td>[说明]</td></tr>
+<tr><td>代理词</td><td>建议</td><td class="ok">[✅ 已归档]</td><td>[说明]</td></tr>
+<tr><td>判决书/裁定书</td><td>结案必要</td><td class="ok">[✅ 已归档]</td><td>[说明]</td></tr>
+<tr><td>案件总结</td><td>建议</td><td class="missing">[⚠️ 缺失]</td><td>[说明]</td></tr>
+</table>
+
+<h2>归档统计</h2>
+<table>
+<tr><th>统计项</th><th>数值</th></tr>
+<tr><td>目录总数</td><td>9（01-09全部创建）</td></tr>
+<tr><td>文件总数</td><td>[总数]份</td></tr>
+<tr><td>子目录</td><td>[数量]个</td></tr>
+<tr><td>缺失项</td><td>[数量]项</td></tr>
+</table>
+
+<div class="footer">
+归档日期: [YYYY-MM-DD] · 归档方式: 案件档案归档技能 case-archive v1.5.0 (HTA版)<br>
+技能制作人：刘红律师（电话/微信 13813746372）<br>
+执业专业领域：民商事诉讼与仲裁 · 保险与金融法律事务 · 合同纠纷 · 侵权纠纷 · 强制执行<br>
+<strong>使用说明</strong>：双击运行此文件（.hta），点击文件名直接打开对应文件（使用系统默认程序）
+</div>
+
+</body>
+</html>
